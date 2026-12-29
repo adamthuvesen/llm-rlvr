@@ -21,6 +21,21 @@ make help
 It runs in seconds, so run it after every change. To iterate on one owner, run its test files
 with `uv run --locked pytest tests/<file>.py`.
 
+Try the verifier on a temporary SQLite database before fetching any data.
+
+```bash
+make demo
+```
+
+Expected output:
+
+```text
+execution_accuracy=0.5000 well_formed_rate=0.0000 (1/2; gold_errors=0)
+reasons={'match': 1, 'denotation_mismatch': 1}
+```
+
+See the [verification guide](verification.md) for what the CPU checks cover.
+
 Fetch the pinned Spider database archive:
 
 ```bash
@@ -143,6 +158,9 @@ modal run --detach modal_app.py::main --dataset bird --adapter sft/sft-r32
 ```
 
 ## GRPO Training
+
+The `train` extra in [pyproject.toml](../../pyproject.toml) includes [TRL](https://github.com/huggingface/trl), PEFT, Accelerate and vLLM.
+Training runs on Modal GPUs and requires approval.
 
 GRPO starts from SFT and scores rollouts through the same SQL verifier as CPU evaluation.
 The SQL training path requires `guard_trivial_empty=True`.

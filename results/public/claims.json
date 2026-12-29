@@ -52,7 +52,7 @@
         "path": "README.md",
         "anchor": "Reproduce"
       },
-      "readme_text": "`make eval` is CPU-only and model-free; it validates `results/public/claims.json`, checks that README headline rows are derived from `results/public/headline_summary.json`, and reads the reproduction policy in `results/public/provenance.json`.",
+      "readme_text": "`make eval` recalculates the scores and confidence intervals from the committed counts and checks the table above. It runs on CPU without loading a model or executing SQL.",
       "public_evidence": [
         "results/public/claims.json",
         "results/public/headline_summary.json",
@@ -68,7 +68,7 @@
         "path": "README.md",
         "anchor": "Reproduce"
       },
-      "readme_text": "The public reproduction path covers the CPU checks and tracked evidence bundle. Full raw re-scoring is run with `make eval-full` after the external artifacts are restored. Training reruns require the GPU extras (`trl`, `peft`, `accelerate`, `vllm`) and are outside the public quickstart.",
+      "readme_text": "To re-score the original predictions with `make eval-full`, first restore the model outputs, score reports and databases stored outside this repository. Training requires a GPU.",
       "public_evidence": [
         "results/public/provenance.json"
       ],
