@@ -50,10 +50,13 @@ score reports and databases stored outside this repository. Training requires a 
 
 ## Documentation
 
-- [Evidence for each claim](results/public/claims.json) and [dataset versions, adapters and controls](docs/internal/artifacts.md)
-- [Re-score predictions](docs/internal/runbook.md#reproduce-reported-numbers) or [train a GRPO adapter](docs/internal/runbook.md#grpo-training)
-- [Explore the architecture](docs/architecture.md) or [add a task](docs/harness.md)
-- [Papers and related projects](docs/references.md)
+- [Benchmark evidence](docs/internal/artifacts.md) lists dataset versions, adapters and controls.
+  The [claim map](results/public/claims.json) links each result to its source files.
+- [Runbook](docs/internal/runbook.md#reproduce-reported-numbers) explains how to re-score saved predictions
+  and [train a GRPO adapter](docs/internal/runbook.md#grpo-training).
+- [Architecture](docs/architecture.md) shows how training and evaluation share the SQL verifier.
+- [Task guide](docs/harness.md) explains how to reuse the training code with your own task or model.
+- [Further reading](docs/references.md) covers GRPO, text-to-SQL benchmarks and related projects.
 
 ---
 
