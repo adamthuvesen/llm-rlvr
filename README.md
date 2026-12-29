@@ -1,5 +1,7 @@
 # llm-rlvr
 
+![License](https://img.shields.io/github/license/adamthuvesen/llm-rlvr) ![Python](https://img.shields.io/badge/python-3.14%2B-blue)
+
 Single-turn GRPO raised text-to-SQL execution accuracy by **10.2 percentage points on
 Spider-dev** and **6.1 points on BIRD-dev**. Both gains are relative to the same
 supervised fine-tuning (SFT) checkpoint of `Qwen/Qwen2.5-Coder-3B-Instruct`.
