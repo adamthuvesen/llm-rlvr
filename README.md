@@ -1,12 +1,13 @@
 # llm-rlvr
 
-Single-turn GRPO improved text-to-SQL execution accuracy by **10.2 percentage points on Spider-dev**
-and **6.1 points on BIRD-dev** over supervised fine-tuning (SFT) of `Qwen/Qwen2.5-Coder-3B-Instruct`.
+Single-turn GRPO raised text-to-SQL execution accuracy by **10.2 percentage points on
+Spider-dev** and **6.1 points on BIRD-dev**. Both gains are relative to the same
+supervised fine-tuning (SFT) checkpoint of `Qwen/Qwen2.5-Coder-3B-Instruct`.
 
-Different SQL queries can answer the same question. This project trains LoRA adapters with
-[TRL](https://github.com/huggingface/trl) and rewards queries that return the same results as
-the reference SQL in a read-only SQLite sandbox. Training uses `guard_trivial_empty=True` to
-withhold match credit when both queries return no rows.
+Different SQL queries can answer the same question. The verifier runs the model’s SQL and
+the reference query in a read-only SQLite sandbox and compares their results. During GRPO,
+a match earns a reward unless both queries return no rows. This prevents the model from
+earning that reward by always returning an empty result.
 
 ## Result
 
@@ -15,18 +16,18 @@ withhold match credit when both queries return no rows.
 | Spider-dev | 0.625 | 0.678 | **0.779** | **+10.2pt** | 3 seeds, 95% CI excludes zero |
 | BIRD-dev | 0.313 | 0.344 | **0.406** | **+6.1pt** | 3 seeds, 95% CI excludes zero |
 
-All three stages use greedy decoding. Each prediction is checked on **one database**.
-Two queries can agree on that database and disagree on others, so these scores do not
-measure multi-database test-suite accuracy.
+Evaluation at each checkpoint used greedy decoding. Each score is the fraction of queries that matched
+the reference result on **one database per question**. An incorrect query can pass if the
+database lacks a case that exposes the error.
 
-GRPO scores are means over **three training seeds** starting from the same SFT checkpoint.
-The 95% Student’s *t* intervals for the gains reflect variation across those three runs only.
-Gains use the [per-seed counts](results/public/headline_summary.json), so subtracting the
-displayed scores can give a slightly different answer.
+Each GRPO score averages **three runs** with different random seeds and the same SFT
+checkpoint. The 95% confidence intervals for the gains reflect only the variation across
+those runs. Gains are calculated from [the original counts](results/public/headline_summary.json)
+before rounding.
 
 ## Reproduce
 
-With `uv`, Make and Python 3.14+, run these commands from the repository root.
+Run these commands from the repository root with Make, `uv` and Python 3.14 or later.
 
 ```bash
 make install
@@ -34,20 +35,25 @@ make demo
 make eval
 ```
 
-`make demo` scores two queries on a temporary SQLite database. One matches the reference.
-`make eval` checks the [claim map](results/public/claims.json) and
-[reproduction policy](results/public/provenance.json), then rebuilds the table and
-confidence intervals from committed counts on CPU without loading a model.
+`make demo` scores two queries. One fails because it uses `> 80` for “at least 80 tickets.”
+It misses the show that sold exactly 80 tickets. Without that show, the error would go undetected.
 
-To re-score predictions, restore the external completions, score reports and databases,
-then run `make eval-full`. Training requires GPU dependencies.
-See the runbook for [re-scoring](docs/internal/runbook.md#reproduce-reported-numbers) and
-[GRPO training](docs/internal/runbook.md#grpo-training).
+`make eval` rebuilds the table and confidence intervals from the committed counts on CPU.
+It checks the README against those counts without loading a model or running SQL.
 
-- [Reproducibility manifest](docs/internal/artifacts.md) with dataset pins, adapter identities,
-  the near-binary reward ablation and the Llama-3.2-3B control
-- [Architecture](docs/architecture.md) and [adding a task](docs/harness.md)
+To score the original predictions again, restore the saved model outputs, score reports
+and databases, then run `make eval-full`. These files are external to the repository.
+Training requires a GPU.
+
+## Documentation
+
+- [Dataset versions, adapters and controls](docs/internal/artifacts.md)
+  and [the evidence behind each claim](results/public/claims.json)
+- [Re-score predictions](docs/internal/runbook.md#reproduce-reported-numbers)
+  or [train a GRPO adapter](docs/internal/runbook.md#grpo-training)
+- [How training and evaluation share a verifier](docs/architecture.md)
+  and [how to add a task](docs/harness.md)
 - [Papers and related projects](docs/references.md)
 
-The code is [MIT licensed](LICENSE). Spider is CC-BY-SA-4.0, BIRD-dev is CC-BY-NC-4.0
-and the vendored evaluator is Apache 2.0.
+The project uses the [MIT license](LICENSE). The vendored evaluator uses Apache 2.0.
+Spider is licensed under CC-BY-SA-4.0 and BIRD-dev under CC-BY-NC-4.0.

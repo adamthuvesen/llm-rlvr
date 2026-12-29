@@ -10,18 +10,12 @@
 
 ## Related projects
 
-This is the build-and-train companion to
-[grpo-decomp](https://github.com/adamthuvesen/grpo-decomp), which studies how much measured RL
-reasoning gain is real improvement versus evaluation artifact.
+[grpo-decomp](https://github.com/adamthuvesen/grpo-decomp) asks whether GRPO helps a
+model solve new problems or solve familiar ones more reliably.
 
-The Esme projects cover other stages of model development.
+The [Esme retrospective](https://github.com/adamthuvesen/esme-pretrain/blob/main/docs/retrospective.md)
+covers the three related projects below.
 
-- [`esme-pretrain`](https://github.com/adamthuvesen/esme-pretrain) trains
-  `Esme-214M-Base` from scratch.
-- [`esme-posttrain`](https://github.com/adamthuvesen/esme-posttrain) adapts
-  the base checkpoint with SFT, DPO, and verifier-backed RLVR.
-- [`llm-infer`](https://github.com/adamthuvesen/llm-infer) loads, serves, and
-  benchmarks exported Esme checkpoints.
-
-The [full-lifecycle retrospective](https://github.com/adamthuvesen/esme-pretrain/blob/main/docs/retrospective.md)
-walks the whole Esme chain, with every claim linked to a committed artifact.
+- [esme-pretrain](https://github.com/adamthuvesen/esme-pretrain) trains `Esme-214M-Base` from scratch.
+- [esme-posttrain](https://github.com/adamthuvesen/esme-posttrain) adapts the base model with SFT, DPO and RLVR.
+- [llm-infer](https://github.com/adamthuvesen/llm-infer) serves and benchmarks the exported checkpoints.

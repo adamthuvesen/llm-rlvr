@@ -159,7 +159,7 @@ modal run --detach modal_app.py::main --dataset bird --adapter sft/sft-r32
 
 ## GRPO Training
 
-The `train` extra in [pyproject.toml](../../pyproject.toml) includes TRL, PEFT, Accelerate and vLLM.
+The `train` extra in [pyproject.toml](../../pyproject.toml) includes [TRL](https://github.com/huggingface/trl), PEFT, Accelerate and vLLM.
 Training runs on Modal GPUs and requires approval.
 
 GRPO starts from SFT and scores rollouts through the same SQL verifier as CPU evaluation.

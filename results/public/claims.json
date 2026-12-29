@@ -52,7 +52,7 @@
         "path": "README.md",
         "anchor": "Reproduce"
       },
-      "readme_text": "`make eval` checks the [claim map](results/public/claims.json) and [reproduction policy](results/public/provenance.json), then rebuilds the table and confidence intervals from committed counts on CPU without loading a model.",
+      "readme_text": "`make eval` rebuilds the table and confidence intervals from the committed counts on CPU. It checks the README against those counts without loading a model or running SQL.",
       "public_evidence": [
         "results/public/claims.json",
         "results/public/headline_summary.json",
@@ -68,7 +68,7 @@
         "path": "README.md",
         "anchor": "Reproduce"
       },
-      "readme_text": "To re-score predictions, restore the external completions, score reports and databases, then run `make eval-full`. Training requires GPU dependencies.",
+      "readme_text": "To score the original predictions again, restore the saved model outputs, score reports and databases, then run `make eval-full`. These files are external to the repository. Training requires a GPU.",
       "public_evidence": [
         "results/public/provenance.json"
       ],
