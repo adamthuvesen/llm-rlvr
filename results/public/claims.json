@@ -52,7 +52,7 @@
         "path": "README.md",
         "anchor": "Reproduce"
       },
-      "readme_text": "`make eval` rebuilds the table and confidence intervals from the committed counts on CPU. It checks the README against those counts without loading a model or running SQL.",
+      "readme_text": "`make eval` recalculates the scores and confidence intervals from the committed counts and checks the table above. It runs on CPU without loading a model or executing SQL.",
       "public_evidence": [
         "results/public/claims.json",
         "results/public/headline_summary.json",
@@ -68,7 +68,7 @@
         "path": "README.md",
         "anchor": "Reproduce"
       },
-      "readme_text": "To score the original predictions again, restore the saved model outputs, score reports and databases, then run `make eval-full`. These files are external to the repository. Training requires a GPU.",
+      "readme_text": "To re-score the original predictions with `make eval-full`, first restore the model outputs, score reports and databases stored outside this repository. Training requires a GPU.",
       "public_evidence": [
         "results/public/provenance.json"
       ],
